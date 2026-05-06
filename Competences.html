@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+     <!-- À mettre dans la balise <head> de ton site pour charger les logos -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    <i class="devicon-sublimetext-plain colored"></i>
+
+
     <title>Compétences | Seignon Z</title>
     <style>
         :root {
@@ -332,123 +337,124 @@
         }
 
         /* Section Skills */
-        .skills-section {
-            padding: 80px 20px;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-        }
+.skills-section {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
 
-        .skills-title {
-            font-size: 2.5rem;
-            color: white;
-            margin-bottom: 60px;
-            text-align: center;
-        }
+.skills-title {
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 60px;
+    text-align: center;
+}
 
-        .skills-title span {
-            color: #1f6feb;
-            text-shadow: 0 0 20px rgba(31, 111, 235, 0.5);
-        }
+.skills-title span {
+    color: #1f6feb;
+    text-shadow: 0 0 20px rgba(31, 111, 235, 0.5);
+}
 
-        /* Catégorie de compétences */
-        .category-section {
-            margin-bottom: 60px;
-        }
+/* Catégorie de compétences */
+.category-section {
+    margin-bottom: 50px;
+    max-width: 1400px; /* Permet d'aligner les titres avec la grille */
+    margin-left: auto;
+    margin-right: auto;
+}
 
-        .category-title {
-            font-size: 2rem;
-            color: #1f6feb;
-            text-align: center;
-            margin-bottom: 40px;
-            position: relative;
-            padding-bottom: 10px;
-        }
+/* Titres modifiés pour avoir la ligne sur la droite comme sur l'image */
+.category-title {
+    display: flex;
+    align-items: center;
+    font-size: 1.2rem; /* Plus petit, comme sur l'image */
+    color: #1f6feb;
+    margin-bottom: 25px;
+    text-transform: uppercase; /* Tout en majuscules */
+    letter-spacing: 2px;
+    font-weight: 600;
+}
 
-        .category-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 3px;
-            background: linear-gradient(90deg, blueviolet, #1f6feb);
-        }
+.category-title::after {
+    content: '';
+    flex: 1; /* La ligne prend tout l'espace restant à droite */
+    height: 2px;
+    background: linear-gradient(90deg, blueviolet, #1f6feb); /* Tes couleurs conservées */
+    margin-left: 20px;
+}
 
-        /* Grille des cartes */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 30px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
+/* Grille des cartes transformée en Flexbox pour un rendu compact et fluide */
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px; /* Espacement réduit entre les cartes */
+}
 
-        /* Carte individuelle */
-        .skill-card {
-            background: linear-gradient(145deg, rgba(138, 43, 226, 0.1), rgba(31, 111, 235, 0.1));
-            backdrop-filter: blur(10px);
-            border: 2px solid rgba(138, 43, 226, 0.3);
-            padding: 40px 20px;
-            border-radius: 12px;
-            transition: all 0.4s;
-            text-align: center;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-        }
+/* Carte individuelle plus petite et rectangulaire */
+.skill-card {
+    background: linear-gradient(145deg, rgba(138, 43, 226, 0.1), rgba(31, 111, 235, 0.1));
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(138, 43, 226, 0.3);
+    padding: 15px 30px; /* Marges intérieures fortement réduites */
+    border-radius: 12px;
+    transition: all 0.4s;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    
+    /* Centrage du contenu */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 140px; /* Largeur de base des cartes */
+}
 
-        .skill-card:hover {
-            transform: translateY(-10px);
-            border-color: blueviolet;
-            box-shadow: 0 15px 40px rgba(138, 43, 226, 0.4);
-        }
+.skill-card:hover {
+    transform: translateY(-5px); /* Animation un peu plus douce */
+    border-color: blueviolet;
+    box-shadow: 0 8px 25px rgba(138, 43, 226, 0.4);
+}
 
-        .skill-icon {
-            font-size: 4rem;
-            color: #1f6feb;
-            margin-bottom: 20px;
-            filter: drop-shadow(0 0 10px rgba(31, 111, 235, 0.5));
-        }
+/* Tailles des icônes Devicon réduites */
+.skill-icon {
+    font-size: 2.8rem; /* Réduit pour correspondre aux petites cartes */
+    display: block;
+    margin-bottom: 8px; /* Rapproché du texte */
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.1));
+}
 
-        .skill-name {
-            font-size: 1.3rem;
-            color: white;
-            margin-bottom: 20px;
-            font-weight: 500;
-        }
+/* Logos personnalisés WAMP et BurpSuite réduits proportionnellement */
+.custom-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 900;
+    font-size: 1.8rem;
+    font-family: Arial, sans-serif;
+    margin-bottom: 8px;
+}
+.wamp-logo { background-color: #2ea043; }
+.burp-logo { background-color: #ff6600; }
 
-        /* Barre de progression */
-        .skill-progress {
-            width: 100%;
-            height: 10px;
-            background-color: rgba(0, 0, 0, 0.3);
-            border-radius: 10px;
-            overflow: hidden;
-            margin-top: 15px;
-            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
-        }
+/* Nom de la compétence plus discret */
+.skill-name {
+    font-size: 0.95rem; /* Texte plus petit */
+    color: white;
+    margin-bottom: 0; /* Suppression de la marge du bas */
+    font-weight: 500;
+}
 
-        .skill-bar {
-            height: 100%;
-            background: linear-gradient(90deg, blueviolet, #1f6feb);
-            border-radius: 10px;
-            transition: width 1s ease;
-            box-shadow: 0 0 10px rgba(138, 43, 226, 0.6);
-        }
+/* Masquer les barres de progression car elles ne sont pas sur ton image cible */
+.skill-progress {
+    display: none; 
+}
 
-        /* Largeurs spécifiques */
-        .skill-bar.html { width: 90%; }
-        .skill-bar.css { width: 90%; }
-        .skill-bar.php { width: 85%; }
-        .skill-bar.javascript { width: 88%; }
-        .skill-bar.java { width: 75%; }
-        .skill-bar.python { width: 80%; }
-        .skill-bar.mysql { width: 70%; }
-        .skill-bar.git { width: 85%; }
-        .skill-bar.wamp { width: 80%; }
-        .skill-bar.burp { width: 70%; }
-        .skill-bar.sublime { width: 90%; }
-        .skill-bar.linux { width: 75%; }
-        .skill-bar.windows { width: 85%; }
-        .skill-bar.debian { width: 70%; }
+.wamp-logo { background-color: #2ea043; } /* Vert WAMP */
+.burp-logo { background-color: #ff6600; } /* Orange BurpSuite */
+.sublime-logo { background-color: #F29C1F; } /* Jaune/Orange Sublime Text */
 
         /* Section Certifications */
         .certifications-section {
@@ -671,146 +677,148 @@
         <nav class="menu">
             <a href="index.html">Accueil</a>
             <a href="Competences.html">Compétences</a>
+            <a href="Projet.html">Projet</a> 
             <a href="Veille_technologique.html">Veille technologique</a>
-            <a href="Contact.html">Contact</a>
-           <!-- <a href="Projet.html">Projet</a> -->
+            <a href="Contact.html">Contact</a> 
         </nav>
     </header>
 
-    <!-- Section Skills -->
-    <section class="skills-section">
-        <h2 class="skills-title">My <span>Skills</span></h2>
 
-        <!-- Compétences en Développement -->
-        <div class="category-section">
-            <h3 class="category-title">Développement</h3>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon">📝</div>
-                    <p class="skill-name">HTML</p>
-                    <div class="skill-progress">
-                        <div class="skill-bar html"></div>
-                    </div>
+<!-- Section Skills -->
+<section class="skills-section">
+    <h2 class="skills-title">My <span>Skills</span></h2>
+
+    <!-- Compétences en Développement -->
+    <div class="category-section">
+        <h3 class="category-title">Développement</h3>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="devicon-html5-plain colored skill-icon"></i>
+                <p class="skill-name">HTML5</p>
+                <div class="skill-progress">
+                    <div class="skill-bar html"></div>
                 </div>
+            </div>
 
-                <div class="skill-card">
-                    <div class="skill-icon">🎨</div>
-                    <p class="skill-name">CSS</p>
-                    <div class="skill-progress">
-                        <div class="skill-bar css"></div>
-                    </div>
+            <div class="skill-card">
+                <i class="devicon-css3-plain colored skill-icon"></i>
+                <p class="skill-name">CSS3</p>
+                <div class="skill-progress">
+                    <div class="skill-bar css"></div>
                 </div>
+            </div>
 
-                <div class="skill-card">
-                    <div class="skill-icon">🐘</div>
-                    <p class="skill-name">PHP</p>
-                    <div class="skill-progress">
-                        <div class="skill-bar php"></div>
-                    </div>
+            <div class="skill-card">
+                <i class="devicon-php-plain colored skill-icon"></i>
+                <p class="skill-name">PHP</p>
+                <div class="skill-progress">
+                    <div class="skill-bar php"></div>
                 </div>
+            </div>
 
-                <div class="skill-card">
-                    <div class="skill-icon">⚡</div>
-                    <p class="skill-name">JavaScript</p>
-                    <div class="skill-progress">
-                        <div class="skill-bar javascript"></div>
-                    </div>
+            <div class="skill-card">
+                <i class="devicon-javascript-plain colored skill-icon"></i>
+                <p class="skill-name">JavaScript</p>
+                <div class="skill-progress">
+                    <div class="skill-bar javascript"></div>
                 </div>
+            </div>
 
-                <div class="skill-card">
-                    <div class="skill-icon">☕</div>
-                    <p class="skill-name">Java</p>
-                    <div class="skill-progress">
-                        <div class="skill-bar java"></div>
-                    </div>
+            <div class="skill-card">
+                <i class="devicon-java-plain colored skill-icon"></i>
+                <p class="skill-name">Java</p>
+                <div class="skill-progress">
+                    <div class="skill-bar java"></div>
                 </div>
+            </div>
 
-                <div class="skill-card">
-                    <div class="skill-icon">🐍</div>
-                    <p class="skill-name">Python</p>
-                    <div class="skill-progress">
-                        <div class="skill-bar python"></div>
-                    </div>
+            <div class="skill-card">
+                <i class="devicon-python-plain colored skill-icon"></i>
+                <p class="skill-name">Python</p>
+                <div class="skill-progress">
+                    <div class="skill-bar python"></div>
                 </div>
+            </div>
 
-                <div class="skill-card">
-                    <div class="skill-icon">🗄️</div>
-                    <p class="skill-name">MySQL</p>
-                    <div class="skill-progress">
-                        <div class="skill-bar mysql"></div>
-                    </div>
+            <div class="skill-card">
+                <i class="devicon-mysql-plain colored skill-icon"></i>
+                <p class="skill-name">MySQL</p>
+                <div class="skill-progress">
+                    <div class="skill-bar mysql"></div>
                 </div>
+            </div>
 
-                <div class="skill-card">
-                    <div class="skill-icon">🔀</div>
-                    <p class="skill-name">Git</p>
-                    <div class="skill-progress">
-                        <div class="skill-bar git"></div>
-                    </div>
+            <div class="skill-card">
+                <i class="devicon-git-plain colored skill-icon"></i>
+                <p class="skill-name">Git</p>
+                <div class="skill-progress">
+                    <div class="skill-bar git"></div>
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- Outils Logiciels -->
-        <div class="category-section">
-            <h3 class="category-title">Outils Logiciels</h3>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon">🟢</div>
-                    <p class="skill-name">WAMP</p>
-                    <div class="skill-progress">
-                        <div class="skill-bar wamp"></div>
-                    </div>
+    <!-- Outils Logiciels -->
+    <div class="category-section">
+        <h3 class="category-title">Outils Logiciels</h3>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon custom-logo wamp-logo">W</div>
+                <p class="skill-name">WAMP</p>
+                <div class="skill-progress">
+                    <div class="skill-bar wamp"></div>
                 </div>
+            </div>
 
-                <div class="skill-card">
-                    <div class="skill-icon">🔐</div>
-                    <p class="skill-name">BurpSuite</p>
-                    <div class="skill-progress">
-                        <div class="skill-bar burp"></div>
-                    </div>
+            <div class="skill-card">
+                <div class="skill-icon custom-logo burp-logo">B</div>
+                <p class="skill-name">BurpSuite</p>
+                <div class="skill-progress">
+                    <div class="skill-bar burp"></div>
                 </div>
+            </div>
 
-                <div class="skill-card">
-                    <div class="skill-icon">📝</div>
-                    <p class="skill-name">Sublime Text</p>
-                    <div class="skill-progress">
-                        <div class="skill-bar sublime"></div>
-                    </div>
+            <div class="skill-card">
+                <div class="skill-icon custom-logo sublime-logo">S</div>
+                <p class="skill-name">Sublime Text</p>
+                <div class="skill-progress">
+                    <div class="skill-bar sublime"></div>
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- Systèmes d'Exploitation -->
-        <div class="category-section">
-            <h3 class="category-title">Systèmes d'Exploitation</h3>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon">🐧</div>
-                    <p class="skill-name">Linux</p>
-                    <div class="skill-progress">
-                        <div class="skill-bar linux"></div>
-                    </div>
+    <!-- Systèmes d'Exploitation (Ajouté car présent dans ton CSS) -->
+    <div class="category-section">
+        <h3 class="category-title">Systèmes d'Exploitation</h3>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="devicon-debian-plain colored skill-icon"></i>
+                <p class="skill-name">Debian</p>
+                <div class="skill-progress">
+                    <div class="skill-bar debian"></div>
                 </div>
+            </div>
 
-                <div class="skill-card">
-                    <div class="skill-icon">🪟</div>
-                    <p class="skill-name">Windows</p>
-                    <div class="skill-progress">
-                        <div class="skill-bar windows"></div>
-                    </div>
+            <div class="skill-card">
+                <i class="devicon-linux-plain skill-icon"></i>
+                <p class="skill-name">Linux</p>
+                <div class="skill-progress">
+                    <div class="skill-bar linux"></div>
                 </div>
+            </div>
 
-                <div class="skill-card">
-                    <div class="skill-icon">🔴</div>
-                    <p class="skill-name">Debian</p>
-                    <div class="skill-progress">
-                        <div class="skill-bar debian"></div>
-                    </div>
+            <div class="skill-card">
+                <i class="devicon-windows8-original colored skill-icon"></i>
+                <p class="skill-name">Windows</p>
+                <div class="skill-progress">
+                    <div class="skill-bar windows"></div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
+
 
     <!-- Section Certifications -->
     <section class="certifications-section">
@@ -818,27 +826,27 @@
 
         <div class="certifications-grid">
             <div class="cert-card">
-                <img src="images/cert-secnum.png" alt="Certification Secnum" class="cert-image">
-                <h4 class="cert-name">Secnum Académie</h4>
-                <a href="#" class="cert-link">Voir ma certification</a>
+                <img src="images/rgpd.png" alt="Certification Secnum" class="cert-image">
+                <h4 class="cert-name">Atelier RGPD module 1</h4>
+                <a href="document/Certificat_module_1.pdf" class="cert-link">Voir ma certification</a>
             </div>
 
             <div class="cert-card">
-                <img src="images/cert-pix.png" alt="Certification Pix" class="cert-image">
-                <h4 class="cert-name">Pix</h4>
-                <a href="#" class="cert-link">Voir ma certification</a>
+                <img src="images/rgpd.png" alt="Certification Pix" class="cert-image">
+                <h4 class="cert-name">Atelier RGPD module 2</h4>
+                <a href="document/Certificat_module_2.pdf" class="cert-link">Voir ma certification</a>
             </div>
 
             <div class="cert-card">
-                <img src="images/cert-3.png" alt="Certification 3" class="cert-image">
-                <h4 class="cert-name">Certification 3</h4>
-                <a href="#" class="cert-link">Voir ma certification</a>
+                <img src="images/rgpd.png" alt="Certification 3" class="cert-image">
+                <h4 class="cert-name">Atelier RGPD module 3</h4>
+                <a href="document/Certificat_module_3.pdf" class="cert-link">Voir ma certification</a>
             </div>
 
             <div class="cert-card">
-                <img src="images/cert-4.png" alt="Certification 4" class="cert-image">
-                <h4 class="cert-name">Certification 4</h4>
-                <a href="#" class="cert-link">Voir ma certification</a>
+                <img src="images/rgpd.png" alt="Certification 4" class="cert-image">
+                <h4 class="cert-name">Atelier RGPD module 4</h4>
+                <a href="document/Certificat_module_4.pdf" class="cert-link">Voir ma certification</a>
             </div>
         </div>
     </section>
@@ -861,55 +869,55 @@
                     <tr>
                         <td>HTML/CSS</td>
                         <td>Développement Web</td>
-                        <td><span class="niveau-badge niveau-expert">Expert</span></td>
+                        <td><span class="niveau-badge niveau-avance">Intermédiaire</span></td>
                         <td>3 ans</td>
                     </tr>
                     <tr>
                         <td>JavaScript</td>
                         <td>Développement Web</td>
-                        <td><span class="niveau-badge niveau-avance">Avancé</span></td>
-                        <td>2 ans</td>
+                        <td><span class="niveau-badge niveau-expert">Débutant</span></td>
+                        <td>0.5 ans</td>
                     </tr>
                     <tr>
                         <td>PHP</td>
                         <td>Développement Backend</td>
-                        <td><span class="niveau-badge niveau-avance">Avancé</span></td>
+                        <td><span class="niveau-badge niveau-avance">Intermédiaire</span></td>
                         <td>2 ans</td>
                     </tr>
                     <tr>
                         <td>Python</td>
                         <td>Développement</td>
-                        <td><span class="niveau-badge niveau-intermediaire">Intermédiaire</span></td>
-                        <td>1.5 ans</td>
+                        <td><span class="niveau-badge niveau-expert">Débutant</span></td>
+                        <td>0.5 ans</td>
                     </tr>
                     <tr>
                         <td>Java</td>
                         <td>Développement</td>
-                        <td><span class="niveau-badge niveau-intermediaire">Intermédiaire</span></td>
+                        <td><span class="niveau-badge niveau-avance">Intermédiaire</span></td>
                         <td>1 an</td>
                     </tr>
                     <tr>
                         <td>MySQL</td>
                         <td>Base de données</td>
-                        <td><span class="niveau-badge niveau-intermediaire">Intermédiaire</span></td>
+                        <td><span class="niveau-badge niveau-avance">Intermédiaire</span></td>
                         <td>2 ans</td>
                     </tr>
                     <tr>
                         <td>Git</td>
                         <td>Gestion de version</td>
-                        <td><span class="niveau-badge niveau-avance">Avancé</span></td>
+                        <td><span class="niveau-badge niveau-avance">Intermédiaire</span></td>
                         <td>2 ans</td>
                     </tr>
                     <tr>
                         <td>Linux</td>
                         <td>Système d'exploitation</td>
-                        <td><span class="niveau-badge niveau-intermediaire">Intermédiaire</span></td>
-                        <td>1.5 ans</td>
+                        <td><span class="niveau-badge niveau-avance">Intermédiaire</span></td>
+                        <td>2 ans</td>
                     </tr>
                     <tr>
                         <td>BurpSuite</td>
                         <td>Cybersécurité</td>
-                        <td><span class="niveau-badge niveau-debutant">Débutant</span></td>
+                        <td><span class="niveau-badge niveau-debutant">Avancé</span></td>
                         <td>6 mois</td>
                     </tr>
                 </tbody>
@@ -917,7 +925,7 @@
         </div>
     </section>
 
-
+<!--
      <section class="skills-table-section">
         <div class="skills-table-container">
             <h2 class="skills-table-title">Tableau de Compétences</h2>
@@ -954,7 +962,7 @@
                             </td>
                         </tr>
                         <tr>
-                            <td class="skills-project-name">Site Auto-Ecole</td>
+                            <td class="skills-project-name">SPE</td>
                             <td></td>
                             <td class="skills-cell-filled" data-project="Blog Évasion">
                                 <i class="fas fa-image"></i>
@@ -979,7 +987,7 @@
                             <td></td>
                         </tr>
                         <tr>
-                            <td class="skills-project-name">WordPress</td>
+                            <td class="skills-project-name">E-student WordPress</td>
                             <td></td>
                             <td class="skills-cell-filled" data-project="E-Enseignements">
                                 <i class="fas fa-image"></i>
@@ -1003,7 +1011,7 @@
                             <td></td>
                         </tr>
                         <tr>
-                            <td class="skills-project-name">Projet en C</td>
+                            <td class="skills-project-name">Snake en C</td>
                             <td></td>
                             <td class="skills-cell-filled" data-project="Snake en C">
                                 <i class="fas fa-image"></i>
@@ -1016,7 +1024,7 @@
                             <td></td>
                         </tr>
                         <tr>
-                            <td class="skills-project-name">Auto-école</td>
+                            <td class="skills-project-name">Site Orange</td>
                             <td class="skills-cell-filled" data-project="Autoecole">
                                 <i class="fas fa-image"></i>
                             </td>
@@ -1098,9 +1106,10 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section> -->
 
     <!-- Modal pour afficher les captures d'écran -->
+    <!--
     <div id="skillsScreenshotModal" class="skills-modal">
         <div class="skills-modal-content">
             <span class="skills-modal-close">&times;</span>
@@ -1115,7 +1124,7 @@
                 <span id="skillsCurrentImageNumber">1</span> / <span id="skillsTotalImages">1</span>
             </div>
         </div>
-    </div>
+    </div> -->
 
     <!-- FOOTER -->
     <footer class="footer">
@@ -1165,7 +1174,7 @@
         <div class="footer-divider"></div>
 
         <div class="footer-bottom">
-            <p>&copy; 2025 Seignon Zinsou. Tous droits réservés.</p>
+            <p>&copy; 2025-2026 <a href="#">Seignon Zinsou</a>. Tous droits réservés.</p>
         </div>
     </footer>
 </body>

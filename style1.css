@@ -145,3 +145,106 @@ nav a:hover {
   background-color: gray;
   border: 2px solid gray; /* ou autre couleur/style */
 }
+
+
+
+
+  /* Barre de navigation */
+  .Acceuil {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #f3f3f3;
+    position: fixed;
+      top: 0;
+    width: 100%;
+    z-index: 1000;     /* très haut pour passer au-dessus */
+  }
+
+  nav a {
+    float: left;
+    display: block;
+    padding: 14px 16px; /* Ajoutez un peu de rembourrage entre chaque élément <a>*/
+    text-decoration: none; /*Supprime le sous-texte des liens*/
+    color: #666666;
+      text-align: center;
+      border-right: 1px solid #bbbbbb;
+
+  }
+
+  nav a:hover {
+    background-color: #dddddd;
+  }
+
+  nav a.active {
+      background-color: #04AA6D;
+  }
+
+  nav a:last-child {
+      border-right: none;
+  }
+
+  .menu {
+    float: right;
+    margin-left: auto;
+  }
+
+  div a.nom {
+      text-decoration: none;
+      padding: 14px 16px;
+      float: left;
+      color: blueviolet;
+  }
+
+
+  .nom:hover{
+    background-color: darkgray;
+    color: darkgoldenrod;
+  }
+
+
+  /*body page 1*/
+  .intro {
+    background-image: url("images/tec.jpg");
+    background-size: cover;       /* L’image couvre tout l’écran */
+    background-position: center;  /* Centrée */
+    background-repeat: no-repeat; /* Pas de répétition */
+    height: 100vh;                /* Hauteur = 100% de la fenêtre */
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+    color: #f5f5f5;
+    min-height: 100vh;     /* hauteur écran */
+    align-items: center;      /* centre verticalement */
+      text-align: center;       /* centre le texte */
+  }
+
+
+  .overlay {
+    background: rgba(0,0,0,0.4); /* voile sombre pour contraste */
+    padding: 40px;
+    border-radius: 12px;
+  }
+
+  /*saisis de texte */ 
+  .typing::after {
+    content: "|";
+    margin-left: 6px;
+    animation: blink 1s infinite;
+  }
+
+  @keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+  }
+
+  .highlight {
+    color: #38bdf8;
+  }
+
+  .typing {
+    transition: opacity 0.8s;
+  }
