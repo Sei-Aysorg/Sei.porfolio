@@ -648,36 +648,28 @@
 							<p class="source-name">Cyberbagarre</p>
 							<a href="https://www.instagram.com/reel/DJltN3usR8f/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" class="source-link">Voir vidéo</a>
 						</div>
-						<div class="source-card">
+
+						<div class="source-card" id="carte-cyber-1">
 							<div class="source-icon">📰</div>
-							<h6>Comment l'intelligence artificielle détecte les cybermenaces en temps réel</h6>
-							<p class="source-name">Les Échos Tech</p>
-							<a href="#" class="source-link">Lire l'article</a>
+							<h6>Chargement de la veille Cyber...</h6>
+							<p class="source-name">Patientez</p>
+							<a href="#" class="source-link">...</a>
 						</div>
-						<div class="source-card">
+
+						<div class="source-card" id="carte-cyber-2">
 							<div class="source-icon">📰</div>
-							<h6>IA et hacking : quand les cybercriminels utilisent l'apprentissage automatique</h6>
-							<p class="source-name">Clubic Sécurité</p>
-							<a href="#" class="source-link">Lire l'article</a>
+							<h6>Chargement de la veille Cyber...</h6>
+							<p class="source-name">Patientez</p>
+							<a href="#" class="source-link">...</a>
 						</div>
-						<div class="source-card">
+
+						<div class="source-card" id="carte-cyber-3">
 							<div class="source-icon">📰</div>
-							<h6>Éthique de l'IA en cybersécurité : enjeux et perspectives</h6>
-							<p class="source-name">MIT Technology Review</p>
-							<a href="#" class="source-link">Lire l'article</a>
+							<h6>Chargement de la veille Cyber...</h6>
+							<p class="source-name">Patientez</p>
+							<a href="#" class="source-link">...</a>
 						</div>
-						<div class="source-card">
-							<div class="source-icon">📰</div>
-							<h6>Machine Learning et détection d'intrusions : état de l'art</h6>
-							<p class="source-name">IEEE Security & Privacy</p>
-							<a href="#" class="source-link">Lire l'article</a>
-						</div>
-						<div class="source-card">
-							<div class="source-icon">📰</div>
-							<h6>Les nouveaux visages du phishing assisté par IA</h6>
-							<p class="source-name">ANSSI — Agence Nationale de la Sécurité</p>
-							<a href="#" class="source-link">Lire l'article</a>
-						</div>
+
 					</div>
 				</div>
 			</div>
@@ -747,18 +739,30 @@
 							<p class="source-name">Micode</p>
 							<a href="https://youtu.be/4xq6bVbS-Pw?si=hIkyS4w6a5CRKF6N" target="_blank" class="source-link">Voir vidéo</a>
 						</div>
-						<div class="source-card">
-							<div class="source-icon">📰</div>
-							<h6>IA et santé : révolution médicale ou déshumanisation ?</h6>
-							<p class="source-name">Futura Santé</p>
-							<a href="#" class="source-link">Lire l'article</a>
+
+						<div class="source-card" id="carte-humanite-1">
+							<div class="source-icon">🤖</div>
+							<h6>Chargement de la veille IA & Humanité...</h6>
+							<p class="source-name">Patientez</p>
+							<a href="#" class="source-link">...</a>
 						</div>
-						<div class="source-card">
-							<div class="source-icon">📰</div>
-							<h6>Éthique de l'IA : construire une technologie responsable</h6>
-							<p class="source-name">UNESCO — Rapport sur l'IA</p>
-							<a href="#" class="source-link">Lire l'article</a>
+
+
+						<div class="source-card" id="carte-humanite-2">
+							<div class="source-icon">🤖</div>
+							<h6>Chargement de la veille IA & Humanité...</h6>
+							<p class="source-name">Patientez</p>
+							<a href="#" class="source-link">...</a>
 						</div>
+
+
+						<div class="source-card" id="carte-humanite-3">
+							<div class="source-icon">🤖</div>
+							<h6>Chargement de la veille IA & Humanité...</h6>
+							<p class="source-name">Patientez</p>
+							<a href="#" class="source-link">...</a>
+						</div>
+
 					</div>
 				</div>
 			</div>
@@ -819,6 +823,75 @@
 		<p>&copy; 2025-2026 <a href="#">Seignon Zinsou</a>. Tous droits réservés.</p>
 	</div>
 </footer>
+		<script>
+			// 1. On crée notre fonction "usine" réutilisable
+function chargerDernierArticle(rssUrl, elementId, icone) {
+  const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
 
+  fetch(apiUrl)
+    .then(response => response.json())
+    .then(data => {
+      const cardContainer = document.getElementById(elementId);
+      const item = data.items[0]; // On prend le dernier article
+      const sourceName = data.feed.title;
+
+      // On injecte le HTML
+      cardContainer.innerHTML = `
+        <div class="source-icon">${icone}</div>
+        <h6>${item.title}</h6>
+        <p class="source-name">${sourceName}</p>
+        <a href="${item.link}" target="_blank" class="source-link">Lire l'article</a>
+      `;
+    })
+    .catch(error => {
+      console.error(`Erreur sur le flux ${elementId}:`, error);
+    });
+}
+
+// 2. On utilise la fonction pour remplir nos cases !
+// Case 1 : The Hacker News
+chargerDernierArticle(
+  'https://feeds.feedburner.com/TheHackersNews', 
+  'carte-cyber-1', 
+  '📰'
+);
+
+// Case 2 : The darkreading
+chargerDernierArticle(
+  'https://www.darkreading.com/rss.xml', 
+  'carte-cyber-2', 
+  '📰'
+);
+
+// Case 3 : The Bleeping Computer
+chargerDernierArticle(
+  'https://www.bleepingcomputer.com/feed/', 
+  'carte-cyber-3', 
+  '📰'
+);
+
+// Case 4 : MIT Tech Review (IA & Humanité)
+chargerDernierArticle(
+  'https://www.technologyreview.com/topic/artificial-intelligence/feed', 
+  'carte-humanite-1', 
+  '🤖'
+);
+
+// Case 5 : MIT Tech Review (IA & Humanité)
+chargerDernierArticle(
+  'https://www.wired.com/feed/tag/ai/latest/rss', 
+  'carte-humanite-2', 
+  '🤖'
+);
+
+// Case 6 : MIT Tech Review (IA & Humanité)
+chargerDernierArticle(
+  'https://www.theverge.com/rss/artificial-intelligence/index.xml', 
+  'carte-humanite-3', 
+  '🤖'
+);
+
+// Tu pourras en ajouter d'autres ici avec la même ligne de code !
+		</script>
 </body>
 </html>
