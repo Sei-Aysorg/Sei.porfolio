@@ -60,87 +60,42 @@
             </div>
             
             <div>
-                <form class="contact-form">
+                <form class="contact-form" id="contactForm">
                     <div class="form-group">
                         <label class="form-label">Nom</label>
-                        <input class="form-input" type="text" name="name" placeholder="Veuillez saisir votre nom">
+                        <input class="form-input" type="text" id="nom" name="name" placeholder="Veuillez saisir votre nom" required>
                     </div>
                     
                     <div class="form-group">
                         <label class="form-label">Email</label>
-                        <input class="form-input" type="email" name="email" placeholder="Veuillez saisir votre email">
+                        <input class="form-input" type="email" id="email" name="email" placeholder="Veuillez saisir votre email" required>
                     </div>
                     
                     <div class="form-group">
                         <label class="form-label">Sujet</label>
-                        <input class="form-input" type="text" name="subject" placeholder="Veuillez indiquez l'objet">
+                        <input class="form-input" type="text" id="sujet" name="subject" placeholder="Veuillez indiquer l'objet" required>
                     </div>
                     
                     <div class="form-group">
                         <label class="form-label">Message</label>
-                        <textarea class="form-textarea" rows="5" placeholder="Saisir Message"></textarea>
+                        <textarea class="form-textarea" id="message" name="message" rows="5" placeholder="Saisir Message" required></textarea>
                     </div>
                     
                     <div class="form-group">
                         <label class="form-label">Votre numéro</label>
-                        <input class="form-input" type="text" name="phone" placeholder="Veuillez saisir votre numéro">
+                        <input class="form-input" type="text" id="numero" name="phone" placeholder="Veuillez saisir votre numéro">
                     </div>
                     
                     <button class="btn-submit" type="submit">
-                        Envoie Un Message
+                        Envoyer un message
                     </button>
                 </form>
             </div>
         </div>
     </div>
 </section>
-	<!--
-	<center>
-		<table>
-			<tr>
-				<td>Votre Nom</td>
-				<td>
-					<input type="texte" name="Nom" placeholder="veuillez saisir votre nom !">
-				</td>
-			</tr>
-		 	
-		 	<tr>
-		 		<td>Votre prénom</td>
-		 		<td>
-		 			<input type="texte" name="prenom" placeholder="veuillez saisir votre prenom">
-		 		</td>
-		 	</tr>
 
-		 	<tr>
-		 		<td>Votre contact</td>
-		 		<td>
-		 			<input type="texte" name="numero" placeholder="veuillez saisir votre numero">
-		 		</td>
-		 	</tr>
-
-		 	<tr>
-		 		<td>Votre message</td>
-		 		<td>
-		 			<input type="textearea" name="message" placeholder="Zone de texte">
-		 		</td>
-		 	</tr>
-
-		 	<tr>
-		 		<td>
-		 			<input type="reset" name="annuler" value="Annuler">
-		 		</td>
-		 		<td>
-		 			<input type="submit" name="valider" value="Valider">
-		 		</td>
-		 	</tr>
-	 	</table>
- 	</center>
- 	-->
-
- 	<!-- ═══════════════════════════════════════════
-     FOOTER
-═══════════════════════════════════════════ -->
-<footer class="footer">
+ 	<footer class="footer">
 	<div class="footer-container">
 		<div class="footer-about">
 			<h3>À propos</h3>
@@ -148,7 +103,6 @@
 			<div class="social-links">
 				<a href="https://www.linkedin.com/in/seignon-zinsou-98aa5a32a" class="social-link" target="_blank">in</a>
 				<a href="#" class="social-link">✉</a>
-				<a href="#" class="social-link">⌨</a>
 			</div>
 		</div>
 
@@ -186,6 +140,58 @@
 		<p>&copy; 2025-2026 <a href="#">Seignon Zinsou</a>. Tous droits réservés.</p>
 	</div>
 </footer>
+
+<script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault(); // Empêche la page de se recharger
+
+        // Récupération des valeurs
+        const nom = document.getElementById('nom').value;
+        const email = document.getElementById('email').value;
+        const sujet = document.getElementById('sujet').value;
+        const message = document.getElementById('message').value;
+        const numero = document.getElementById('numero').value;
+
+        // ⚠️ REMPLACEZ CETTE URL PAR CELLE DE VOTRE WEBHOOK DISCORD ⚠️
+        const webhookURL = "https://discord.com/api/webhooks/1502316289492779140/1z2j16nVceiCMoNn9VKDAbrTRm_Tq5FUJngzFyqvW6uynWBGPkwZJDqxvw1IOXBCr-VC";
+
+        // Mise en forme du message Discord
+        const payload = {
+            content: "🔔 **Nouveau message depuis le Portfolio !**",
+            embeds: [{
+                title: sujet,
+                color: 3447003, // Bleu
+                fields: [
+                    { name: "Nom", value: nom, inline: true },
+                    { name: "Email", value: email, inline: true },
+                    { name: "Numéro", value: numero || "Non renseigné", inline: true },
+                    { name: "Message", value: message }
+                ]
+            }]
+        };
+
+        // Envoi des données
+        fetch(webhookURL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(payload)
+        })
+        .then(response => {
+            if (response.ok) {
+                alert('Message envoyé avec succès !');
+                document.getElementById('contactForm').reset(); // Vide le formulaire
+            } else {
+                alert('Erreur lors de l\'envoi du message.');
+            }
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+            alert('Erreur de connexion avec Discord.');
+        });
+    });
+</script>
 
 </body>
 </html>
